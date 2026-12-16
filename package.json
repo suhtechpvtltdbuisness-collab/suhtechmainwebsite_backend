@@ -13,7 +13,7 @@
     "test:smoke": "node scripts/smoke-test.js"
   },
   "engines": {
-    "node": ">=18"
+    "node": ">=22"
   },
   "dependencies": {
     "bcrypt": "^6.0.0",
