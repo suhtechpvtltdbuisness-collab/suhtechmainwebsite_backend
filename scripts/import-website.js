@@ -92,7 +92,8 @@ function buildPages() {
     stat: (value, label, caption) => ({ value, label, caption }),
     step: (title, description) => ({ title, description }),
   });
-  const titles = { home: 'Home', about: 'About', contact: 'Contact & footer', navigation: 'Header', seo: 'SEO' };
+  content.sections = require('../../suhtechMainWebsite/src/content/sections.json');
+  const titles = { sections: 'Other sections', home: 'Home', about: 'About', contact: 'Contact & footer', navigation: 'Header', seo: 'SEO' };
   return Object.entries(content).map(([slug, data]) => ({ slug, title: titles[slug] || slug, content: data, isActive: true }));
 }
 
