@@ -7,6 +7,7 @@ const seo = {
   children: [str('metaTitle', { max: 70 }), str('metaDescription', { max: 320 }), strArray('keywords'), str('ogImage', { max: 500 })],
 };
 const cta = (name) => ({ name, type: 'object', children: [str('label', { max: 60 }), str('url', { max: 500 })] });
+const textBlock = (name) => ({ name, type: 'object', children: [str('title', { max: 200 }), str('description', { max: 2000 }), strArray('points')] });
 const common = [{ name: 'sortOrder', type: 'int' }, { name: 'isActive', type: 'boolean' }];
 
 const specs = {
@@ -41,6 +42,10 @@ const specs = {
     str('overview'), str('icon', { max: 100 }), str('image', { max: 500 }), strArray('outcomes'),
     { name: 'process', type: 'array', children: [str('title', { max: 150 }), str('description', { max: 800 })] },
     strArray('technologies'), strArray('pricing'),
+    { name: 'packages', type: 'array', children: [str('title', { max: 200 }), str('bestFor', { max: 200 }), str('price', { max: 60 }), str('billing', { max: 60 }), strArray('features'), { name: 'featured', type: 'boolean' }] },
+    str('cardDescription', { max: 600 }), str('listSummary', { max: 600 }), str('featureHeading', { max: 200 }),
+    str('featureDescription', { max: 600 }), str('pricingHeading', { max: 200 }), str('pricingDescription', { max: 600 }),
+    { name: 'showProcess', type: 'boolean' },
     { name: 'faqs', type: 'array', children: [str('question', { max: 400 }), str('answer')] },
     seo, ...common,
   ],
@@ -49,7 +54,10 @@ const specs = {
     str('category', { max: 80 }), str('description', { max: 600 }), str('content'), str('thumbnail', { max: 500 }),
     strArray('images'), strArray('technologies'),
     { name: 'metrics', type: 'array', children: [str('label', { max: 80 }), str('value', { max: 60 })] },
-    str('projectUrl', { max: 500 }), { name: 'completedOn', type: 'date' }, { name: 'isFeatured', type: 'boolean' },
+    str('projectUrl', { max: 500 }), str('cardTitle', { max: 200 }), str('subtitle', { max: 600 }),
+    { name: 'cardFill', type: 'boolean' }, str('heroImage', { max: 500 }), str('heroBg', { max: 200 }), str('imageFit', { max: 10 }),
+    str('primaryCta', { max: 60 }), textBlock('challenge'), textBlock('solution'),
+    { name: 'completedOn', type: 'date' }, { name: 'isFeatured', type: 'boolean' },
     seo, ...common,
   ],
   testimonial: [
