@@ -1,6 +1,7 @@
 const Contact = require('../models/Contact');
 const asyncHandler = require('../utils/asyncHandler');
 const { created } = require('../utils/response');
+const { sendLeadEvent } = require('../utils/metaCapi');
 
 /** Public contact-form submission. `website` is a honeypot: bots fill it, humans never see it. */
 exports.submit = asyncHandler(async (req, res) => {
@@ -9,5 +10,6 @@ exports.submit = asyncHandler(async (req, res) => {
 
   const { name, email, phone, subject, service, message } = req.body;
   await Contact.create({ name, email, phone, subject, service, message, ipAddress: req.ip });
+  sendLeadEvent(req.body.meta); // not awaited: the visitor does not wait for Meta
   return created(res, null, thanks);
 });
